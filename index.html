@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081321">
+<title>VEDLY — Social, simply</title>
+<style>
+:root{--bg:#07111e;--panel:#101e2e;--panel2:#15283c;--blue:#54c7ff;--cyan:#8ce8f2;--text:#f5f9ff;--muted:#9aadc2;--line:#263a50}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#10243a,#050a12 72%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:84px}
+header{height:68px;position:sticky;top:0;z-index:5;background:#081321ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.logo{font-size:26px;font-weight:950;letter-spacing:1px}.logo span{color:var(--blue)}.iconbtn{border:1px solid var(--line);background:#14263a;color:var(--cyan);border-radius:13px;padding:9px 12px;font-size:19px}
+main{padding:18px}.page{display:none}.page.active{display:block}.title{font-size:23px;font-weight:850;margin:4px 0}.hint{color:var(--muted);font-size:13px;margin:4px 0 16px}
+.card{background:linear-gradient(145deg,#14283d,#0e1a29);border:1px solid var(--line);border-radius:19px;padding:15px;margin:12px 0}
+.row{display:flex;align-items:center;gap:11px}.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1a628d,#17304a);border:2px solid #61d4f1;color:#eafaff;font-weight:850}
+.muted{color:var(--muted);font-size:12px}.name{font-weight:750}.storystrip{display:flex;gap:13px;overflow:auto;padding:7px 0 17px}.story{flex:0 0 67px;text-align:center;font-size:12px;color:var(--muted)}.ring{width:63px;height:63px;margin:0 auto 6px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#68e5ef,#238eea)}.ring .avatar{width:100%;height:100%;border:2px solid #0b1826;background:#142b40}
+.message-preview{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.message-preview:last-child{border:0}.message-preview .info{flex:1;min-width:0}.message-preview .preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:12px;margin-top:3px}.time{font-size:11px;color:var(--muted)}
+.primary{background:linear-gradient(90deg,#168fe1,#59d8ee);color:#03111c;font-weight:850;border:0;border-radius:12px;padding:12px 15px;cursor:pointer}.secondary{background:#1a3048;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer}.full{width:100%}
+input,textarea{width:100%;background:#091523;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0;font:inherit}textarea{resize:vertical}
+.reelbox{height:390px;border-radius:17px;background:radial-gradient(circle at 65% 18%,#23658b,#172b43 48%,#050a12);display:grid;place-items:center;text-align:center;padding:22px;margin-top:12px}.play{width:66px;height:66px;border:1px solid #8ce8f2;color:var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:25px;margin:0 auto 15px}
+.chatbubble{background:#193650;padding:11px 14px;border-radius:15px 15px 15px 4px;margin:9px 0;max-width:84%}.mine{margin-left:auto;background:#126da8;border-radius:15px 15px 4px 15px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;z-index:6;display:flex;justify-content:space-around;background:#081321f5;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.nav button{background:none;border:0;color:var(--muted);font:11px system-ui;display:grid;gap:3px;justify-items:center;min-width:62px;cursor:pointer}.nav b{font-size:20px}.nav button.active{color:var(--cyan)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;background:#0a1725;border:1px dashed #35516b;border-radius:13px;padding:12px;margin-top:18px}
+</style>
+</head>
+<body><div class="app">
+<header><div><div class="logo">VED<span>LY</span></div><div class="muted">Social, simply.</div></div><button class="iconbtn" aria-label="Messages" onclick="show('messages')">✉</button></header>
+<main>
+<section id="home" class="page active">
+<div class="title">Home</div><div class="hint">आपकी दुनिया, एक ही जगह।</div>
+<div class="row" style="justify-content:space-between"><b>Messages</b><button class="secondary" onclick="show('messages')">सभी मैसेज देखें →</button></div>
+<div class="card">
+<div class="message-preview"><div class="avatar">A</div><div class="info"><div class="name">Aarav</div><div class="preview">Hey! कैसे हो?</div></div><div class="time">2m</div></div>
+<div class="message-preview"><div class="avatar">S</div><div class="info"><div class="name">Siya</div><div class="preview">तुम्हारी नई स्टोरी अच्छी है 😊</div></div><div class="time">1h</div></div>
+<div class="message-preview"><div class="avatar">R</div><div class="info"><div class="name">Rohan</div><div class="preview">कल मिलते हैं!</div></div><div class="time">Yesterday</div></div>
+</div>
+<div class="row" style="justify-content:space-between;margin-top:20px"><b>Stories</b><button class="secondary" onclick="show('stories')">सभी देखें →</button></div>
+<div class="storystrip">
+<div class="story" onclick="show('stories')"><div class="ring"><div class="avatar">+</div></div>Your story</div>
+<div class="story"><div class="ring"><div class="avatar">A</div></div>Aarav</div><div class="story"><div class="ring"><div class="avatar">S</div></div>Siya</div><div class="story"><div class="ring"><div class="avatar">R</div></div>Rohan</div>
+</div>
+<div class="card"><b>VEDLY में आपका स्वागत है</b><p class="muted">मैसेज और स्टोरीज़ जल्दी से देखें। नीचे दिए टैब से Reels और Profile खोलें।</p></div>
+</section>
+<section id="stories" class="page">
+<div class="title">Stories</div><div class="hint">स्टोरी देखें या अपनी स्टोरी बनाएं।</div>
+<div class="storystrip"><div class="story"><div class="ring"><div class="avatar">+</div></div>Your story</div><div class="story"><div class="ring"><div class="avatar">A</div></div>Aarav</div><div class="story"><div class="ring"><div class="avatar">S</div></div>Siya</div></div>
+<div class="card"><b>अपनी स्टोरी बनाएं</b><textarea id="storyText" rows="3" maxlength="180" placeholder="कुछ लिखें…"></textarea><div class="row"><button class="secondary" onclick="alert('डेमो में फोटो/वीडियो अपलोड अभी चालू नहीं है।')">＋ फोटो / वीडियो</button><button class="secondary" onclick="alert('म्यूज़िक कैटलॉग और लाइसेंस जोड़ने के बाद यह सुविधा चालू होगी।')">♫ Song</button></div><button class="primary full" style="margin-top:12px" onclick="postStory()">स्टोरी प्रीव्यू</button><p id="storyResult" class="muted"></p></div>
+</section>
+<section id="reels" class="page">
+<div class="title">Reels</div><div class="hint">छोटे वीडियो — अधिकतम 30 सेकंड का लक्ष्य।</div>
+<div class="card"><div class="row"><div class="avatar">V</div><div><b>vedly_creator</b><div class="muted">अभी · वीडियो प्रीव्यू</div></div></div><div class="reelbox"><div><div class="play">▶</div><b>आपकी अगली पसंदीदा Reel</b><p class="muted">यह VEDLY का नमूना वीडियो कार्ड है।</p></div></div><div class="row" style="margin-top:12px"><span>♡ Like</span><span>◌ Comment</span><span>↗ Share</span></div></div>
+<button class="primary full" onclick="alert('असली रील अपलोड के लिए backend, storage और login जोड़ना होगा।')">＋ Reel बनाएं</button>
+</section>
+<section id="messages" class="page">
+<div class="title">Messages</div><div class="hint">आपकी बातचीत।</div>
+<div class="card"><div class="message-preview"><div class="avatar">A</div><div class="info"><b>Aarav</b><div class="preview">Hey! कैसे हो?</div></div></div><div class="message-preview"><div class="avatar">S</div><div class="info"><b>Siya</b><div class="preview">तुम्हारी स्टोरी अच्छी है 😊</div></div></div><div class="message-preview"><div class="avatar">R</div><div class="info"><b>Rohan</b><div class="preview">कल मिलते हैं!</div></div></div></div>
+<div class="card"><b>Chat preview</b><div class="chatbubble">नमस्ते! VEDLY में स्वागत है।</div><div class="chatbubble mine">धन्यवाद!</div><input id="msg" placeholder="मैसेज लिखें…"><button class="primary full" onclick="demoMessage()">Send demo</button></div>
+</section>
+<section id="profile" class="page">
+<div class="title">Profile</div><div class="card" style="text-align:center;padding:25px"><div class="ring" style="width:88px;height:88px"><div class="avatar">V</div></div><h2 style="margin:8px 0">VEDLY User</h2><div class="muted">@your_username</div><p class="muted">आपकी प्रोफाइल</p><button class="secondary" onclick="alert('प्रोफाइल एडिट सुविधा अगले चरण में जोड़ी जाएगी।')">Edit profile</button></div>
+<div class="card"><b>Privacy & Settings</b><p class="muted">असली लॉन्च से पहले private account, block/report, सुरक्षित login, data deletion और private messaging की सुरक्षा जोड़नी होगी।</p><button class="secondary full" onclick="alert('Privacy controls अभी केवल डिजाइन में हैं।')">Privacy settings</button></div>
+</section>
+<div class="note">यह VEDLY का शुरुआती clickable design prototype है। अभी sample chats और stories सिर्फ उदाहरण हैं—वे असली users से जुड़े नहीं हैं। असली अकाउंट, अपलोड, live messaging, encryption और licensed music को सुरक्षित backend के साथ जोड़ना बाकी है।</div>
+</main>
+<nav class="nav">
+<button class="active" onclick="show('home',this)"><b>⌂</b>Home</button>
+<button onclick="show('stories',this)"><b>◉</b>Stories</button>
+<button onclick="show('reels',this)"><b>▶</b>Reels</button>
+<button onclick="show('profile',this)"><b>♙</b>Profile</button>
+</nav></div>
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{const map={home:0,stories:1,reels:2,profile:3};document.querySelectorAll('.nav button')[map[id]]?.classList.add('active')}window.scrollTo(0,0)}
+function postStory(){let v=document.getElementById('storyText').value.trim();document.getElementById('storyResult').textContent=v?'प्रीव्यू: '+v:'पहले कुछ लिखें।'}
+function demoMessage(){let v=document.getElementById('msg').value.trim();if(v)alert('डेमो मैसेज: '+v+'\\nयह मैसेज किसी को भेजा नहीं गया।')}
+</script></body></html>
