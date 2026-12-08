@@ -73,4 +73,26 @@ input,textarea{width:100%;background:#091523;color:var(--text);border:1px solid 
 function show(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{const map={home:0,stories:1,reels:2,profile:3};document.querySelectorAll('.nav button')[map[id]]?.classList.add('active')}window.scrollTo(0,0)}
 function postStory(){let v=document.getElementById('storyText').value.trim();document.getElementById('storyResult').textContent=v?'प्रीव्यू: '+v:'पहले कुछ लिखें।'}
 function demoMessage(){let v=document.getElementById('msg').value.trim();if(v)alert('डेमो मैसेज: '+v+'\\nयह मैसेज किसी को भेजा नहीं गया।')}
+</script> <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAMSmhMo_zVFddxvm8ZDYjiC71K--z6HXo",
+    authDomain: "vedly-1a986.firebaseapp.com",
+    projectId: "vedly-1a986",
+    storageBucket: "vedly-1a986.firebasestorage.app",
+    messagingSenderId: "55795598966",
+    appId: "1:55795598966:web:d38d26f40a65c88ec8c157",
+    measurementId: "G-MW79LCDT9S"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
 </script></body></html>
