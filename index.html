@@ -104,4 +104,100 @@ const firebaseConfig = {
   messagingSenderId: "55795598966",
   appId: "1:55795598966:web:d38d26f40a65c88ec8c157",
   measurementId: "G-MW79LCDT9S"
-};</body></html>
+};
+<!-- VEDLY LOGIN & CREATE ACCOUNT -->
+<style>
+.auth-box {
+  max-width: 380px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #eef6ff;
+  border-radius: 18px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+.auth-box h2 { color: #1769aa; }
+.auth-box input {
+  width: 90%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #bbb;
+  border-radius: 9px;
+}
+.auth-box button {
+  width: 96%;
+  padding: 13px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 9px;
+  background: #1769aa;
+  color: white;
+  font-size: 16px;
+}
+#authMessage { color: #333; }
+</style>
+
+<div class="auth-box">
+  <h2>VEDLY</h2>
+  <h3>Welcome to Vedly</h3>
+
+  <input id="vedlyEmail" type="email" placeholder="Email address">
+  <input id="vedlyPassword" type="password" placeholder="Password">
+
+  <button id="vedlySignup">Create Account</button>
+  <button id="vedlyLogin">Login</button>
+
+  <p id="authMessage">Join Vedly today!</p>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword
+} from
+"https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAMSmhMo_zVFddxvm8ZDYjiC71K--z6HXo",
+  authDomain: "vedly-1a986.firebaseapp.com",
+  projectId: "vedly-1a986",
+  storageBucket: "vedly-1a986.firebasestorage.app",
+  messagingSenderId: "55795598966",
+  appId: "1:55795598966:web:d38d26f40a65c88ec8c157",
+  measurementId: "G-MW79LCDT9S"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("vedlyEmail");
+const password = document.getElementById("vedlyPassword");
+const message = document.getElementById("authMessage");
+
+document.getElementById("vedlySignup").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.textContent = "Vedly account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("vedlyLogin").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.textContent = "Login successful! Welcome to Vedly.";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+</script>
+</body></html>
